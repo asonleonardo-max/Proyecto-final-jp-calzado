@@ -1,0 +1,831 @@
+{
+  "info": {
+    "name": "API JP Calzado",
+    "description": "Orden: Autenticación 1→8 y luego Zapatos 1→17. Todos los bodies ya vienen llenos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "tokenUsuario",
+      "value": ""
+    },
+    {
+      "key": "zapatoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "1. registro usuario (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "registro"
+              ]
+            },
+            "description": "201. Crea un usuario con rol 'usuario'.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@correo.com\",\n  \"password\": \"1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "2. registro admin (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "registro"
+              ]
+            },
+            "description": "201. Crea un usuario con rol 'admin'.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@correo.com\",\n  \"password\": \"1234\",\n  \"rol\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "3. registro email repetido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "registro"
+              ]
+            },
+            "description": "400 { errores: { email } }. Ejecútalo después del 1.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@correo.com\",\n  \"password\": \"1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "4. registro con errores (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "registro"
+              ]
+            },
+            "description": "400 con un error en email y otro en password.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"correo-sin-arroba\",\n  \"password\": \"12\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "5. login admin (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "200 { token }. Se guarda en {{token}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@correo.com\",\n  \"password\": \"1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.token) { pm.collectionVariables.set('token', d.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. login usuario (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "200 { token }. Se guarda en {{tokenUsuario}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@correo.com\",\n  \"password\": \"1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.token) { pm.collectionVariables.set('tokenUsuario', d.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. login clave incorrecta (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "401 Email o clave incorrectos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@correo.com\",\n  \"password\": \"clave-mala\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "8. login con errores (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "400 con errores en email y password.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"\",\n  \"password\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zapatos",
+      "item": [
+        {
+          "name": "1. listar (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos"
+              ]
+            },
+            "description": "200. Público.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "2. obtener por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "200. Corre antes el POST para que exista {{zapatoId}}.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "3. obtener id inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "999999"
+              ]
+            },
+            "description": "404.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "4. crear (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos"
+              ]
+            },
+            "description": "201. Requiere token. Guarda el id en {{zapatoId}}. Si responde 400 'código ya existe', cambia el código.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"JP-001\",\n  \"nombre\": \"Nike Air Max\",\n  \"marca\": \"Nike\",\n  \"categoria\": \"Deportivos\",\n  \"talla\": 40,\n  \"precio\": 280000,\n  \"cantidad\": 12,\n  \"estado\": \"Activo\",\n  \"nuevo\": [\n    \"1\",\n    \"3\"\n  ],\n  \"imagen\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) { pm.collectionVariables.set('zapatoId', pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. crear con errores (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos"
+              ]
+            },
+            "description": "400 con un error por cada campo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"001\",\n  \"nombre\": \"ab\",\n  \"marca\": \"Reebok\",\n  \"categoria\": \"Formal\",\n  \"talla\": 50,\n  \"precio\": -5,\n  \"cantidad\": -1,\n  \"estado\": \"Quizás\",\n  \"nuevo\": [\n    \"9\"\n  ],\n  \"imagen\": \"foto.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. crear código repetido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos"
+              ]
+            },
+            "description": "400 { errores: { codigo } }. Ejecútalo justo después del 4.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"JP-001\",\n  \"nombre\": \"Nike Air Max\",\n  \"marca\": \"Nike\",\n  \"categoria\": \"Deportivos\",\n  \"talla\": 40,\n  \"precio\": 280000,\n  \"cantidad\": 12,\n  \"estado\": \"Activo\",\n  \"nuevo\": [\n    \"1\",\n    \"3\"\n  ],\n  \"imagen\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. crear sin token (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos"
+              ]
+            },
+            "description": "401 Falta el token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"JP-002\",\n  \"nombre\": \"Nike Air Max\",\n  \"marca\": \"Nike\",\n  \"categoria\": \"Deportivos\",\n  \"talla\": 40,\n  \"precio\": 280000,\n  \"cantidad\": 12,\n  \"estado\": \"Activo\",\n  \"nuevo\": [\n    \"1\",\n    \"3\"\n  ],\n  \"imagen\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "8. reemplazar PUT (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "200. Exige todos los campos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"JP-001\",\n  \"nombre\": \"Nike Air Max 90\",\n  \"marca\": \"Nike\",\n  \"categoria\": \"Deportivos\",\n  \"talla\": 40,\n  \"precio\": 280000,\n  \"cantidad\": 8,\n  \"estado\": \"Activo\",\n  \"nuevo\": [\n    \"1\",\n    \"3\"\n  ],\n  \"imagen\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9. PUT con errores (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "400: faltan marca, categoría, talla, precio, cantidad, estado e imagen.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"JP-001\",\n  \"nombre\": \"Nike\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10. PUT id inexistente (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "999999"
+              ]
+            },
+            "description": "404.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"JP-001\",\n  \"nombre\": \"Nike Air Max\",\n  \"marca\": \"Nike\",\n  \"categoria\": \"Deportivos\",\n  \"talla\": 40,\n  \"precio\": 280000,\n  \"cantidad\": 12,\n  \"estado\": \"Activo\",\n  \"nuevo\": [\n    \"1\",\n    \"3\"\n  ],\n  \"imagen\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11. modificar PATCH cantidad (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "200. Basta con un campo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cantidad\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12. modificar PATCH estado (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "200. Es lo que hace el clic en la etiqueta de estado del front.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Inactivo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "13. PATCH con errores (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "400 con errores en talla y precio.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"talla\": 99,\n  \"precio\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "14. PATCH sin campos (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "400 Envía al menos un campo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"foo\": \"bar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "15. eliminar como usuario (403)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "403. Usa {{tokenUsuario}} (corre el login usuario antes).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenUsuario}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "16. eliminar como admin (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "204 sin body. Usa {{token}} del admin."
+          }
+        },
+        {
+          "name": "17. eliminar otra vez (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/zapatos/{{zapatoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zapatos",
+                "{{zapatoId}}"
+              ]
+            },
+            "description": "404, porque ya se borró en el paso 16."
+          }
+        }
+      ]
+    }
+  ]
+}

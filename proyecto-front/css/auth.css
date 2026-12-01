@@ -1,0 +1,8 @@
+.auth { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+.auth-caja { width: 100%; max-width: 400px; padding: 32px; border: 1px solid var(--borde); border-radius: 12px; background: #fff; }
+.auth-caja h1 { margin: 16px 0 4px; font-size: 24px; }
+.auth-caja .campo { margin-bottom: 14px; }
+.btn.ancho { width: 100%; margin-top: 6px; }
+.cambio { margin: 16px 0 0; text-align: center; font-size: 14px; color: #666; }
+.cambio a { color: var(--naranja); font-weight: 600; }
+.aviso-ok { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; background: #e6f4ea; color: #1b5e20; font-size: 14px; }

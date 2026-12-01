@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · JP CALZADO</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth">
+
+  <main class="auth-caja">
+    <div class="logo"><b>JP</b> JP CALZADO</div>
+    <h1 id="auth-titulo">Iniciar sesión</h1>
+    <p class="ayuda" id="auth-sub">Entra para gestionar el inventario.</p>
+
+    <div class="aviso-error" id="aviso" role="alert" hidden></div>
+
+    <!-- LOGIN -->
+    <form id="form-login" novalidate>
+      <div class="campo" data-campo="email">
+        <label for="l-email">Email</label>
+        <input id="l-email" name="email" type="email" autocomplete="username">
+        <small class="error" hidden></small>
+      </div>
+      <div class="campo" data-campo="password">
+        <label for="l-password">Contraseña</label>
+        <input id="l-password" name="password" type="password" autocomplete="current-password">
+        <small class="error" hidden></small>
+      </div>
+      <button class="btn principal ancho" type="submit">Entrar</button>
+      <p class="cambio">¿No tienes cuenta? <a href="#" id="ir-registro">Regístrate</a></p>
+    </form>
+
+    <!-- REGISTRO -->
+    <form id="form-registro" novalidate hidden>
+      <div class="campo" data-campo="email">
+        <label for="r-email">Email</label>
+        <input id="r-email" name="email" type="email" autocomplete="username">
+        <small class="error" hidden></small>
+      </div>
+      <div class="campo" data-campo="password">
+        <label for="r-password">Contraseña</label>
+        <input id="r-password" name="password" type="password" autocomplete="new-password">
+        <small class="error" hidden></small>
+      </div>
+      <button class="btn principal ancho" type="submit">Crear cuenta</button>
+      <p class="cambio">¿Ya tienes cuenta? <a href="#" id="ir-login">Inicia sesión</a></p>
+    </form>
+  </main>
+
+  <script type="module" src="js/pages/login.page.js"></script>
+</body>
+</html>
