@@ -5,9 +5,13 @@ import { ApiError } from "../services/http.js";
 import { ZapatoModelo } from "../modelo.js";
 import { FormularioVista } from "./formulario.vista.js";
 import { comprimirImagen } from "./imagen.js";
+import { mostrarRolEnMenu } from "./dom.js";
+
 
 /* Sin sesión no se entra */
 if (!haySesion()) cerrarSesion();
+
+mostrarRolEnMenu();
 
 class FormularioControlador {
   constructor(modelo, vista) {

@@ -22,7 +22,11 @@ function escribirTexto(id, texto) {
 }
 
 export class InventarioVista {
-  constructor() {
+  /* esAdmin: solo el administrador ve el botón de eliminar */
+  constructor(esAdmin = false) {
+    this.esAdmin = esAdmin;
+    if (!esAdmin) document.getElementById("th-acciones").textContent = "Editar";
+
     this.buscar = document.getElementById("buscar");
     this.categoria = document.getElementById("categoria");
     this.marca = document.getElementById("marca");
@@ -104,13 +108,18 @@ export class InventarioVista {
     editar.setAttribute("aria-label", "Editar");
     editar.append(this.crearIcono("iconos/lapiz.png"));
 
-    const eliminar = crearElemento("button", "icono eliminar");
-    eliminar.type = "button";
-    eliminar.setAttribute("aria-label", "Eliminar");
-    eliminar.append(this.crearIcono("iconos/eliminar.png"));
-
     const celda = document.createElement("td");
-    celda.append(editar, eliminar);
+    celda.append(editar);
+
+    /* El botón de eliminar solo existe para el administrador */
+    if (this.esAdmin) {
+      const eliminar = crearElemento("button", "icono eliminar");
+      eliminar.type = "button";
+      eliminar.setAttribute("aria-label", "Eliminar");
+      eliminar.append(this.crearIcono("iconos/eliminar.png"));
+      celda.append(eliminar);
+    }
+
     return celda;
   }
 

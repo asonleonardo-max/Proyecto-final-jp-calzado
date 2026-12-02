@@ -13,8 +13,8 @@ router.post("/registro", async (req, res) => {
     const errores = validarRegistro(req.body);
     if (hayErrores(errores)) return res.status(400).json({ errores });
 
-    const { email, password, rol } = req.body;
-    const rolFinal = rol === "admin" ? "admin" : "usuario";
+    const { email, password } = req.body;
+    const rolFinal = "usuario"; // todos nacen como usuario; el admin se asigna con SQL
     const hash = await bcrypt.hash(password, 10);
     const [resultado] = await db.query(
       "INSERT INTO usuarios (email, password, rol) VALUES (?, ?, ?)",

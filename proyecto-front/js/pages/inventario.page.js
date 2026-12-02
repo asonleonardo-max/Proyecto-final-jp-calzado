@@ -1,11 +1,15 @@
 /* CONTROLADOR del inventario: conecta el modelo, la vista y la API (services). */
-import { haySesion, cerrarSesion } from "../sesion.js";
+import { haySesion, cerrarSesion, obtenerRol } from "../sesion.js";
 import { listarZapatos, modificarZapato, eliminarZapato } from "../services/zapatos.service.js";
 import { ZapatoModelo } from "../modelo.js";
 import { InventarioVista } from "./inventario.vista.js";
+import { mostrarRolEnMenu } from "./dom.js";
 
 /* Sin sesión no se entra */
 if (!haySesion()) cerrarSesion();
+
+/* Muestra "Administrador" o "Usuario" en el menú lateral */
+mostrarRolEnMenu();
 
 class InventarioControlador {
   constructor(modelo, vista) {
@@ -93,4 +97,5 @@ document.getElementById("cerrar-sesion").addEventListener("click", function (eve
   cerrarSesion();
 });
 
-new InventarioControlador(new ZapatoModelo(), new InventarioVista());
+/* La vista recibe si el usuario es admin para decidir si muestra el botón de eliminar */
+new InventarioControlador(new ZapatoModelo(), new InventarioVista(obtenerRol() === "admin"));

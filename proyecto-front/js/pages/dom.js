@@ -1,5 +1,14 @@
 // Funciones de DOM que usan las dos páginas.
 
+import { obtenerRol } from "../sesion.js";
+
+/* Escribe "Administrador" o "Usuario" en la parte de abajo del menú lateral */
+export function mostrarRolEnMenu() {
+  const esAdmin = obtenerRol() === "admin";
+  document.getElementById("usuario-rol").textContent = esAdmin ? "Administrador" : "Usuario";
+  document.getElementById("usuario-avatar").textContent = esAdmin ? "AD" : "US";
+}
+
 export function crearElemento(etiqueta, clase, texto) {
   const el = document.createElement(etiqueta);
   if (clase) el.className = clase;
